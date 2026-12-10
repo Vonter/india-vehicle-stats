@@ -1,7 +1,6 @@
+.venv
 __pycache__
 raw
-debug.log
-.processed.json
-data/vehicle-statistics.csv.gz
-viz/static/data
-data/vehicle-statistics.csv.zip
+debug
+data/*.csv.zip
+viz/static/data/

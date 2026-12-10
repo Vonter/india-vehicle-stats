@@ -1,40 +1,33 @@
 # india-vehicle-stats
 
-Dataset of vehicle permit, registration, revenue and transaction statistics for India. Sourced from [Parivahan Vahan Sewa](https://vahan.parivahan.gov.in/vahan4dashboard/).
+Dataset of vehicle permit, registration, revenue and transaction statistics for India. Sourced from [Parivahan Vahan Sewa](https://vahan.parivahan.gov.in/vahan4dashboard/) and the [Parivahan Analytics dashboard](https://analytics.parivahan.gov.in/analytics/publicdashboard/vahan?lang=en).
 
 Explore the dataset [here](https://india-vehicle-stats.pages.dev)
+
+*Note: The Vahan Dashboard portal was replaced by the Parivahan Analytics portal in August 2026. The data reported on the new portal and the structure of the data are different compared to the old portal. Certain datapoints are no longer published on the new portal, and hence are not published in versions of this dataset since the portal migration. To view the last snapshot of the dataset fetched from the old Vahan Dashboard portal, view the repository state at the [50c06a](https://github.com/Vonter/india-vehicle-stats/tree/50c06a91a92efe9a86249dbe1db425d8b45bccb8) commit.*
 
 ## Data
 
 * [vehicle-statistics.parquet](data/vehicle-statistics.parquet): Vehicle permit, registration, revenue and transaction statistics, as Parquet file.
 * [vehicle-statistics.csv.zip](https://github.com/Vonter/india-vehicle-stats/releases/latest/download/vehicle-statistics.csv.zip): Vehicle permit, registration, revenue and transaction statistics, as compressed CSV file.
 
-For more details, refer to the [DATA.md](DATA.md).
+Historical decades use matching `vehicle-statistics-YYYY.parquet` files in [data/](data/) and `vehicle-statistics-YYYY.csv.zip` files in the [latest release](https://github.com/Vonter/india-vehicle-stats/releases/latest). The unsuffixed files cover 2020–2026. Earlier partitions contain available records from previous decades. Coverage varies by year, state and metric.
 
-## Visualizations
+For remaining datasets and more details, refer to the [DATA.md](DATA.md).
 
-#### Top RTOs by vehicle registration
+## Visualization
 
-![](viz/rtos.png)
-
-#### Top manufacturers by vehicle registration
-
-![](viz/manufacturers.png)
-
-#### Explorer
-
-The code for the [Explorer](https://india-vehicle-stats.pages.dev) website is available in [viz/](viz/).
+The source code for the [data explorer and dataset visualization tool](https://india-vehicle-stats.pages.dev) is in the [viz/](viz/) directory.
 
 ## Scripts
 
-- [fetch.py](fetch.py) Fetches the raw HTMLs for the vehicle statistics
-- [parse.py](parse.py): Parses the raw HTMLs to generate the Parquet and compressed CSV dataset
-- [data.py](data.py): Generates the data JSONs for the data Explorer website
-- [viz.py](viz.py): Generates the visualizations PNGs from the Parquet dataset
+- [fetch.py](fetch.py): Fetches resumable raw reports for registrations, permits, revenue and transactions.
+- [parse.py](parse.py): Validates reports and generates datasets, including decade partitions.
+- [common.py](common.py): Shared portal clients, query planning and source validation.
 
 ## License
 
-This india-vehicle-stats dataset is made available under the Open Database License: http://opendatacommons.org/licenses/odbl/1.0/. 
+This india-vehicle-stats dataset is made available under the Open Database License: http://opendatacommons.org/licenses/odbl/1.0/.
 Some individual contents of the database are under copyright by Ministry of Road Transport & Highways, India.
 
 You are free:
@@ -51,34 +44,23 @@ As long as you:
 
 ## Generating
 
-Ensure that `python` and the required dependencies in `requirements.txt` are installed.
+Install Python 3.11+ and the dependencies in `requirements.txt` (or run with `uv run`).
 
-```
-# Fetch the raw HTMLs
-python fetch.py
+```sh
+# Fetch monthly metrics
+python fetch.py --legacy --state ALL --year 2026
 
-# Parse the raw HTMLs
-python parse.py
-
-# Generate the JSONs
-python data.py
-
-# Generate the PNGs
-python viz.py
+# Export decade datasets
+python parse.py --legacy --year 2026 --publish
 ```
 
-## TODO
-
-- Fetch data from other Views available on Vahan Sewa:
-    - Summary View
-    - Tabular Summary
-- Automatically refetch RTO metric combinations for failed fetches or missing counts
-- Refetch historical data regularly to reduce inconsistencies in older data
+Use `--start YYYY-MM-DD --end YYYY-MM-DD` for another period and `--state KA --rto 1` for an office. Monthly collections require whole months; the current month may end today.
 
 ## Credits
 
 - [Parivahan Vahan Sewa](https://vahan.parivahan.gov.in/vahan4dashboard/)
+- [Parivahan Analytics dashboard](https://analytics.parivahan.gov.in/analytics/publicdashboard/vahan?lang=en)
 
 ## AI Declaration
 
-Components of this repository, including code and documentation, were written with assistance from Claude AI.
+Components of this repository, including code and documentation, were written with assistance from AI.

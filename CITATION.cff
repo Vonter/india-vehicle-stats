@@ -1,18 +1,23 @@
 cff-version: 1.2.0
 message: "If you use this dataset, please cite it as below."
+type: dataset
 authors:
-- family-names: "Matthew"
-  given-names: "Vivek"
-  orcid: https://orcid.org/0009-0003-2627-7788
-title: "India Vehicle Stats"
-version: 2026.09.08
-url: "https://github.com/Vonter/india-vehicle-stats"
-date-released: 2025-07-23
-preferred-citation:
-  url: "https://github.com/Vonter/india-vehicle-stats"
-  type: data
-  authors:
   - family-names: "Matthew"
     given-names: "Vivek"
     orcid: "https://orcid.org/0009-0003-2627-7788"
-  title: "India Vehicle Stats"
+title: "India Vehicle Stats"
+version: "2026.12.10"
+date-released: 2026-12-10
+license: ODbL-1.0
+repository-code: "https://github.com/Vonter/india-vehicle-stats"
+url: "https://github.com/Vonter/india-vehicle-stats"
+preferred-citation:
+  type: data
+  authors:
+    - family-names: "Matthew"
+      given-names: "Vivek"
+      orcid: "https://orcid.org/0009-0003-2627-7788"
+  title: "Tidy dataset of vehicle permit, registration, revenue and transaction statistics for India."
+  version: "2026.12.10"
+  date-published: 2026-12-10
+  url: "https://github.com/Vonter/india-vehicle-stats"
